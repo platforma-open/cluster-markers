@@ -126,7 +126,6 @@ wf.body(func(args) {
 		logfcCutoff: logfcCutoff,
 		pvalCutoff: pvalCutoff,
 		strictOverlap: strictOverlap,
-		mem: "32GiB",
 		cpu: 1
 	})
 
