@@ -4,6 +4,8 @@ execLimits := import("@platforma-sdk/workflow-tengo:exec.limits")
 execConstants := import("@platforma-sdk/workflow-tengo:exec.constants")
 assets := import("@platforma-sdk/workflow-tengo:assets")
 
+resources := import(":resources")
+
 self.defineOutputs("clusterMarkersCsv", "topMarkersCsv", "degCsv")
 
 self.body(func(args) {
@@ -17,14 +19,10 @@ self.body(func(args) {
     strictOverlap := args.strictOverlap
     cpu := args.cpu
 
-    // 2x measured need
-    ram := exec.formula.size("counts").times(3.2).plus(exec.formula.gib(1)).
-        atLeast(exec.formula.gib(4)).staticFallback(exec.formula.gib(32))
-
     // Cluster markers software execution
     clusterMarkers := exec.builder().
         software(assets.importSoftware("@platforma-open/milaboratories.cluster-markers.software:calculate-clusterMarkers")).
-        resources({ onCPU: { cpu: cpu, ram: ram } }).
+        resources({ onCPU: { cpu: cpu, ram: resources.markerRam } }).
         addFile("rawCounts.csv", csvCounts, { tag: "counts" }).
         addFile("clusters.csv", csvClusters).
         arg("--counts").arg("rawCounts.csv").
