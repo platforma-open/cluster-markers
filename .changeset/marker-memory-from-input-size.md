@@ -4,4 +4,4 @@
 "@platforma-open/milaboratories.cluster-markers.kind": patch
 ---
 
-Marker calculation requests memory from the size of the counts table instead of a fixed 32 GiB, so small datasets start sooner and large ones get the memory they need. A step that runs out of memory now retries up to twice, each time with double the memory.
+Marker calculation requests memory based on the counts table size, with a 4 GiB minimum. Backends without input sizing keep the previous 32 GiB reservation. On supported queues, marker calculation retries up to twice after running out of memory, doubling the request each time.

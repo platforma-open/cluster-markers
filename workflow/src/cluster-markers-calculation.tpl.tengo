@@ -1,5 +1,7 @@
 self := import("@platforma-sdk/workflow-tengo:tpl")
 exec := import("@platforma-sdk/workflow-tengo:exec")
+execLimits := import("@platforma-sdk/workflow-tengo:exec.limits")
+execConstants := import("@platforma-sdk/workflow-tengo:exec.constants")
 assets := import("@platforma-sdk/workflow-tengo:assets")
 
 self.defineOutputs("clusterMarkersCsv", "topMarkersCsv", "degCsv")
@@ -41,9 +43,11 @@ self.body(func(args) {
         saveFile("top_markers.csv").
         saveFile("DEG.csv").
         printErrStreamToStdout().
-        cache(24 * 60 * 60 * 1000).
-        oomRetry().
-        run()
+        cache(24 * 60 * 60 * 1000)
+    if execLimits.oomFallbacksSupported(execConstants.HEAVY_QUEUE) {
+        clusterMarkers.oomRetry()
+    }
+    clusterMarkers = clusterMarkers.run()
 
     // Get result files
     clusterMarkersCsv := clusterMarkers.getFile("cluster_markers.csv")
