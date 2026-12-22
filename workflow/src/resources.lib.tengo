@@ -1,6 +1,7 @@
 f := import("@platforma-sdk/workflow-tengo:exec.formula")
 
 // 2x measured need
+// Backends without resource formulas use the previous 32 GiB request.
 markerRam := f.size("counts").times(3.2).plus(f.gib(1)).
     atLeast(f.gib(4)).staticFallback(f.gib(32))
 
