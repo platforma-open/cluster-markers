@@ -125,8 +125,7 @@ wf.body(func(args) {
 		topN: topN,
 		logfcCutoff: logfcCutoff,
 		pvalCutoff: pvalCutoff,
-		strictOverlap: strictOverlap,
-		cpu: 1
+		strictOverlap: strictOverlap
 	})
 
 	clusterMarkersImportParams := pfClusterMarkersConv.getColumns(blockId, species)
