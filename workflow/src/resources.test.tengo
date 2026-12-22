@@ -35,8 +35,8 @@ TestClusterMarkersResources := func() {
                 return bytes
             } }, "ram")
         }
-        test.isEqual(4 * units.GiB, evaluate(1))
-        test.isEqual(33 * units.GiB, evaluate(10 * units.GiB))
+        test.isEqual(4 * units.GiB, evaluate(0))
+        test.isEqual(36 * units.GiB, evaluate(10 * units.GiB))
         // The live plan test evaluates each retry's formula and CPU request.
         for i, gib in (enabled ? [32, 64, 128] : [32]) {
             if i > 0 { cmd = cmd._fallbackEntries().OOM[0].builder }

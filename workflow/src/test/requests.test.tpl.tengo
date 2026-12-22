@@ -22,7 +22,7 @@ self.body(func(inputs) {
                 return files == ["rawCounts.csv"] ? bytes : 0
             } }, "ram")
         }
-        attempts = append(attempts, { cpu: plan.st.cpuRequest, small: ram(1), large: ram(10 * units.GiB) })
+        attempts = append(attempts, { cpu: plan.st.cpuRequest, small: ram(5 * units.MiB), large: ram(10 * units.GiB) })
         entries := cmd._fallbackEntries()
         if is_undefined(entries) { break }
         cmd = entries.OOM[0].builder

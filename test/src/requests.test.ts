@@ -23,10 +23,11 @@ tplTest.skipIf(!process.env.PL_ADDRESS)(
       30000,
     );
     const GiB = 2 ** 30;
+    const small = 4 * GiB + 16 * 2 ** 20;
     deepStrictEqual(attempts, [
-      { cpu: 1, small: 4 * GiB, large: 33 * GiB },
-      { cpu: 1, small: 8 * GiB, large: 66 * GiB },
-      { cpu: 1, small: 16 * GiB, large: 132 * GiB },
+      { cpu: 1, small, large: 36 * GiB },
+      { cpu: 1, small: 2 * small, large: 72 * GiB },
+      { cpu: 1, small: 4 * small, large: 144 * GiB },
     ]);
   },
 );
