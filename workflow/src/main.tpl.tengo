@@ -1,3 +1,4 @@
+conversion := import(":conversion")
 wf := import("@platforma-sdk/workflow-tengo:workflow")
 assets:= import("@platforma-sdk/workflow-tengo:assets")
 render := import("@platforma-sdk/workflow-tengo:render")
@@ -112,11 +113,10 @@ wf.body(func(args) {
 	clusterColumn := clusterAnnotation.spec.annotations["pl7.app/label"]
 
 	// Set default conversion memory and CPU
-	defaultConvMem := "16GiB" // @TODO: set based on the size of the input
-	defaultConvCpu := 1       // @TODO: set based on the size of the input
+	conv := conversion.options(1, 16)
 	
-	csvClusters := xsv.exportFrame([clusterAnnotation], "csv", { mem: defaultConvMem, cpu: defaultConvCpu })
-	csvCounts := xsv.exportFrame([rawCounts], "csv", { mem: defaultConvMem, cpu: defaultConvCpu })
+	csvClusters := conversion.exportFrame([clusterAnnotation], "csv", conv)
+	csvCounts := conversion.exportFrame([rawCounts], "csv", conv)
 
 	clusterMarkersRender := render.create(clusterMarkersTpl, {
 		csvCounts: csvCounts,
@@ -129,12 +129,12 @@ wf.body(func(args) {
 	})
 
 	clusterMarkersImportParams := pfClusterMarkersConv.getColumns(blockId, species)
-	clusterMarkersPf := xsv.importFile(clusterMarkersRender.output("clusterMarkersCsv"), "csv", clusterMarkersImportParams, { mem: defaultConvMem, cpu: defaultConvCpu })
-	clusterMarkersTopPf := xsv.importFile(clusterMarkersRender.output("topMarkersCsv"), "csv", clusterMarkersImportParams, { mem: defaultConvMem, cpu: defaultConvCpu })
+	clusterMarkersPf := xsv.importFile(clusterMarkersRender.output("clusterMarkersCsv"), "csv", clusterMarkersImportParams, conv)
+	clusterMarkersTopPf := xsv.importFile(clusterMarkersRender.output("topMarkersCsv"), "csv", clusterMarkersImportParams, conv)
 
 	// Construct degPF for export for functional analysis
 	DEGImportParams := pfDEGConversion.getColumns(blockId, species)
-	DEGPf := xsv.importFile(clusterMarkersRender.output("degCsv"), "csv", DEGImportParams, { mem: defaultConvMem, cpu: defaultConvCpu })
+	DEGPf := xsv.importFile(clusterMarkersRender.output("degCsv"), "csv", DEGImportParams, conv)
 
 	// Create informative label with relevant cluster markers parameters
 	logfcStr := string(logfcCutoff)
