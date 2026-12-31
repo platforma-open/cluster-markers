@@ -1,6 +1,6 @@
 {
   "name": "@platforma-open/milaboratories.cluster-markers",
-  "version": "1.4.2",
+  "version": "1.9.4",
   "files": [
     "dist",
     "block-pack"

@@ -1,6 +1,6 @@
 {
   "name": "@platforma-open/milaboratories.cluster-markers.workflow",
-  "version": "1.9.3",
+  "version": "1.9.4",
   "private": true,
   "description": "Block Workflow",
   "type": "module",

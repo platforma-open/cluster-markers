@@ -1,5 +1,11 @@
 # @platforma-open/milaboratories.cluster-markers.ui
 
+## 1.9.4
+
+### Patch Changes
+
+- @platforma-open/milaboratories.cluster-markers.model@1.9.4
+
 ## 1.6.1
 
 ### Patch Changes

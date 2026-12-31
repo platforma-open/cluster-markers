@@ -1,5 +1,12 @@
 # @platforma-open/milaboratories.cluster-markers.model
 
+## 1.9.4
+
+### Patch Changes
+
+- Updated dependencies [0a36f53]
+  - @platforma-open/milaboratories.cluster-markers.kind@1.0.2
+
 ## 1.6.1
 
 ### Patch Changes
